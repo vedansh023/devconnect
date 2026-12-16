@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "DevConnect API - Group C",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Smith\",\n  \"phoneNumber\": \"+1234567890\",\n  \"email\": \"alice@example.com\",\n  \"bio\": \"Backend Java developer\",\n  \"city\": \"Bangalore\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"],\n  \"linkedInURL\": \"https://linkedin.com/in/alicesmith\",\n  \"githubInURL\": \"https://github.com/alicesmith\",\n  \"yearsOfExperience\": 3.5\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/v1/developers", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "developers"] }
+          }
+        },
+        {
+          "name": "Get All Developers",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/v1/developers", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "developers"] }
+          }
+        },
+        {
+          "name": "Get Developer By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/v1/developers/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "developers", "1"] }
+          }
+        },
+        {
+          "name": "Search Developers By Skill",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/v1/developers/search?skill=Java", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "developers", "search"], "query": [{ "key": "skill", "value": "Java" }] }
+          }
+        },
+        {
+          "name": "Replace Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Smith Updated\",\n  \"phoneNumber\": \"+1234567890\",\n  \"email\": \"alice@example.com\",\n  \"bio\": \"Senior Backend Developer\",\n  \"city\": \"Mumbai\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"Docker\"],\n  \"linkedInURL\": \"https://linkedin.com/in/alicesmith\",\n  \"githubInURL\": \"https://github.com/alicesmith\",\n  \"yearsOfExperience\": 4.0\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/v1/developers/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "developers", "1"] }
+          }
+        },
+        {
+          "name": "Update Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Hyderabad\"\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/v1/developers/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "developers", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Platform\",\n  \"projectDescription\": \"A platform for developers to collaborate\",\n  \"skills\": [\"Java\", \"Spring Boot\"],\n  \"projectOwnerId\": 1,\n  \"gitHubUrl\": \"https://github.com/alicesmith/devconnect\",\n  \"memberIds\": [1]\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/v1/projects", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "projects"] }
+          }
+        },
+        {
+          "name": "Get All Projects",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/v1/projects", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "projects"] }
+          }
+        },
+        {
+          "name": "Get Project By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/v1/projects/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "projects", "1"] }
+          }
+        },
+        {
+          "name": "Search Projects By Skill",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/v1/projects/search?skill=Java", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "projects", "search"], "query": [{ "key": "skill", "value": "Java" }] }
+          }
+        },
+        {
+          "name": "Get Projects By Developer ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/v1/projects/developer/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "projects", "developer", "1"] }
+          }
+        },
+        {
+          "name": "Replace Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Platform v2\",\n  \"projectDescription\": \"Updated description\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"],\n  \"projectOwnerId\": 1,\n  \"gitHubUrl\": \"https://github.com/alicesmith/devconnect-v2\",\n  \"memberIds\": [1]\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/v1/projects/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "projects", "1"] }
+          }
+        },
+        {
+          "name": "Update Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectDescription\": \"Patched description\"\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/v1/projects/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "v1", "projects", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
